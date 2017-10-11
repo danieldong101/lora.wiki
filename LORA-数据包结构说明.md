@@ -17,6 +17,8 @@ Lora模式下的数据包格式如下图所示，其中包含三个部分：**�
 数据域部分后面的CRC校验（payload CRC）是通过寄存器RegModemConfig2的RxPayloadCrcOn来设置使能和禁用的。而在显式和隐式两种格式下的使用是有所区别的：  
  
 **显式模式下**，只需要设置发送端的RxPayloadCrcOn位，接收端当接收的数据域时，通过检测寄存器RegHopChannel的CrcOnPayload位来判断接收到的数据是否有CRC校验。    
-例如当接收端接收到数据域时，接收端需要读取寄存器RegHopChannel的CrcOnPayload位，假如该位为“1”，说明发送来的数据有CRC校验，进而接收端需要检查PayloadCrcError标识来判断CRC校验是否正确；假如该位为“0”，说明发送来的数据没有CRC校验，接收端就不需要检查PayloadCrcError标识，这种情况下也就无法判断接收的数据是否正确。  
+例如当接收端接收到数据域时，接收端需要读取寄存器RegHopChannel的CrcOnPayload位，假如该位为“1”，说明发送来的数据有CRC校验，进而接收端需要检查PayloadCrcError标识来判断CRC校验是否正确；假如该位为“0”，说明发送来的数据没有CRC校验，接收端就不需要检查PayloadCrcError标识，这种情况下也就无法判断接收的数据是否正确。 
+![](https://raw.githubusercontent.com/wiki/danieldong101/lora/lora2.png)   
   
 **隐式模式下**，需要在发送端和接收端同时设置RxPayloadCrcOn位。
+![](https://raw.githubusercontent.com/wiki/danieldong101/lora/lora3.png)  
