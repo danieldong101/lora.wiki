@@ -6,7 +6,8 @@
 根据华普公司提供的一份文件https://github.com/danieldong101/lora/blob/master/LORA%20Symbol%20Rate.pdf   
 按照这份文件里的计算公式计算的值跟手册上面表格里的数值能对应上，其正确公式为：  
 ``` 
-Rs=BW/(2^SF)/(overhead ratio) *SF
+DR=BW/(2^SF)/(overhead ratio) *SF  或者如下表示
+DR = SF*(BW/2^SF)*CR 
 ```
 比如：带宽是125K，SF=12，Error Coding=4/5,则速率Rs 计算公式为：   
 125000/(4096\*1.25)\*12=292.97 和公式中的293 基本一致。   
