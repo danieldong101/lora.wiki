@@ -20,3 +20,14 @@ http://blog.csdn.net/zhufeng88/article/details/70555953
 **实验方法**   
 在开始CAD检测函数后面将某一个单片机管脚（如PA1）置高；而CADDetected管脚对应PA2，该管脚在CAD检测正确后也会置高，通过示波器查看这两个管脚对应上升沿的时间间隔即可。
 http://blog.csdn.net/iotisan/article/details/56680022
+
+6. 唤醒策略设计   
+主机需要唤醒从机时，循环发送前导字节+地址，其中前导字节长度为10个Symbols，地址长度为2个Bytes。循环发送4.01S。    
+![](https://raw.githubusercontent.com/wiki/danieldong101/lora/lora9.png) 
+从机在CAD检测（唤醒）和睡眠两种工作模式下切换，     
+![](https://raw.githubusercontent.com/wiki/danieldong101/lora/lora10.png) 
+当从机才CAD检测阶段检测成功时（检测到有限的Symbol长度），即进入单次接收模式（第三中工作模式），在单次接收模式中如果接收到的地址字节（两个）与本机地址一致，则进入正式的接收模式，等待主机发送下一步指令。     
+![](https://raw.githubusercontent.com/wiki/danieldong101/lora/lora11.png) 
+为了能够争取唤醒相应的终端，上面每个时间段需要满足特定的要求，
+首先几个特定时间需要注意，发送一个Symbol的时间，发送一个bit的时间，
+
