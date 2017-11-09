@@ -19,7 +19,7 @@
 
 - 在成功完成数据接收操作时，寄存器RegRxNbBytes会定义待写入数据的所占缓存单元的大小。寄存器RegPayloadLength则显示待发送数据所占用的缓存单元大小。在隐式报头模式下，寄存器RegRxNbBytes是无效的，因为此时有效负载字节数必须是已知的。而在显式报头模式下，接收缓存区的初始空间与所要接收的报头中携带的数据包长度一致。寄存器RegFifoRxCurrentAddr显示最后接收的数据包在FIFO数据缓存中的存储位置，因此通过将寄存器RegFifoAddrPtr指向寄存器RegFifoRxCurrentAddr，即可轻松读取该数据包。
 - RegFifoTxBaseAddr：定义接收FIFO缓冲区的基础地址，也就是第一次接收数据包的保存在FIFO缓冲区的起始地址。
-RegFifoRxCurrentAddr：定义当前接收到的数据包在FIFO缓冲区的起始地址。   
+RegFifoRxCurrentAddr：定义当前接收到的数据包在FIFO缓冲区的起始地址。      
 RegFifoRxByteAddr：定义下一次接收到的数据包在FIFO缓冲区的起始地址。   
 ![](https://raw.githubusercontent.com/wiki/danieldong101/lora/lora12.png) 
 如上例中：将RegFifoTxBaseAddr设置为0x00,也就是第一次接收的起始地址是0x00，那么当Lora第一次成功接收到一个长度为18的数据包时，RegFifoRxCurrentAddr保存当前接收到数据包的起始地址，也就是0x00，而RegFifoRxByteAddr保存了下一次接收数据包保存的起始地址，也就是0x12。
