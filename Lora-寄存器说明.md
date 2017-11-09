@@ -21,5 +21,5 @@
 - RegFifoTxBaseAddr：定义接收FIFO缓冲区的基础地址，也就是第一次接收数据包的保存在FIFO缓冲区的起始地址。
 RegFifoRxCurrentAddr：定义当前接收到的数据包在FIFO缓冲区的起始地址。   
 RegFifoRxByteAddr：定义下一次接收到的数据包在FIFO缓冲区的起始地址。   
-
+![](https://raw.githubusercontent.com/wiki/danieldong101/lora/lora12.png) 
 如上例中：将RegFifoTxBaseAddr设置为0x00,也就是第一次接收的起始地址是0x00，那么当Lora第一次成功接收到一个长度为18的数据包时，RegFifoRxCurrentAddr保存当前接收到数据包的起始地址，也就是0x00，而RegFifoRxByteAddr保存了下一次接收数据包保存的起始地址，也就是0x12。
