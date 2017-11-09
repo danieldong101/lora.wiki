@@ -24,3 +24,6 @@ Lora模式下的数据包格式如下图所示，其中包含三个部分：**�
 **隐式模式下**，需要在发送端和接收端同时设置RxPayloadCrcOn位。
 ![](https://raw.githubusercontent.com/wiki/danieldong101/lora/lora3.png)     
 在这两种模式下，无论通过哪种方式知道数据域部分存在CRC校验，都要通过检查PayloadCrcError标识来判断CRC校验是否正确。（**这句在手册里没有看到，是否可以这样理解？**）
+
+### 数据域长度PayloadLength
+在显示模式下，数据域长度保存在报头里面；隐式模式下数据域长度保存在寄存器REG_LR_PAYLOADLENGTH中，所以在隐式模式下，需要在发送端和接收端设置一直。
